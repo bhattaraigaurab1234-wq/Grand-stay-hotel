@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Grand Stay Hotel &amp; Residences</title>
+<style>
+  :root{
+    --emerald:#234F3D; --emerald-light:#2e6b52;
+    --gold:#C9A84C; --gold-light:#e0bc6a;
+    --ivory:#FFF8E7; --charcoal:#1A1A1A;
+    --beige:#DCCFB8; --beige-dark:#c9b99e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);color:var(--charcoal);}
+  a{text-decoration:none;}
+
+  header{background:var(--charcoal);position:sticky;top:0;z-index:100;}
+  .nav-wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;padding:0 32px;height:64px;}
+  .brand{color:var(--gold);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .brand span{color:var(--ivory);}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links a{color:var(--beige);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;border-radius:6px;transition:.2s;}
+  .nav-links a:hover{color:var(--gold);background:rgba(255,255,255,.04);}
+  .nav-links a.active{color:var(--gold);}
+  .btn-portal{background:var(--gold);color:var(--charcoal);padding:10px 22px;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;margin-left:14px;transition:.2s;}
+  .btn-portal:hover{background:var(--gold-light);}
+
+  .page-hero{background:var(--emerald);padding:64px 32px;text-align:center;}
+  .page-hero p.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+  .page-hero h1{color:var(--ivory);font-size:36px;font-weight:400;}
+
+  section{padding:70px 32px;max-width:1000px;margin:0 auto;}
+  .story p{font-size:15px;color:#555;line-height:1.9;margin-bottom:22px;}
+  .sec-title{font-size:26px;font-weight:400;margin-bottom:18px;color:var(--charcoal);text-align:center;}
+
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+  .value-card{background:#fff;border-radius:14px;padding:30px 26px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.05);}
+  .value-icon{font-size:34px;margin-bottom:14px;}
+  .value-card h4{font-size:16px;margin-bottom:10px;}
+  .value-card p{font-size:13px;color:#888;line-height:1.7;}
+
+  .timeline{margin-top:50px;border-left:3px solid var(--gold);padding-left:32px;}
+  .t-item{margin-bottom:34px;position:relative;}
+  .t-item::before{content:'';position:absolute;left:-41px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--emerald);border:3px solid var(--gold);}
+  .t-year{color:var(--gold);font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;margin-bottom:6px;}
+  .t-item h4{font-size:16px;margin-bottom:6px;}
+  .t-item p{font-size:13px;color:#888;line-height:1.7;}
+
+  .team-band{background:var(--charcoal);border-radius:16px;padding:48px;text-align:center;margin-top:50px;}
+  .team-band h3{color:var(--gold);font-size:20px;margin-bottom:14px;}
+  .team-band p{color:var(--beige);font-size:14px;max-width:600px;margin:0 auto;line-height:1.8;}
+
+  footer{background:var(--charcoal);padding:48px 32px 24px;}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;}
+  .footer-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .footer-brand span{color:var(--ivory);}
+  .footer-col p{color:#888;font-size:13px;line-height:1.8;}
+  .footer-col h5{color:var(--beige);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+  .footer-col a{display:block;color:#999;font-size:13px;margin-bottom:9px;transition:.2s;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid #333;padding-top:20px;text-align:center;color:#666;font-size:12px;letter-spacing:1px;}
+  .footer-bottom span{color:var(--gold);}
+
+  @media (max-width:900px){
+    .value-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Grand <span>Stay</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="portal-select.html" class="btn-portal">Portal Login →</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <p class="eyebrow">Our Story</p>
+  <h1>About Grand Stay Hotel &amp; Residences</h1>
+</div>
+
+<section class="story">
+  <p>Grand Stay began as a single mid-sized property serving business travellers and tourists passing through the city. Over the years, the hotel grew to offer hourly, daily, weekly, and monthly stays, alongside catering, event hosting, and a growing network of trusted external vendors for laundry, maintenance, and transport.</p>
+  <p>As the business expanded, the manual processes that worked when Grand Stay was small — paper logbooks, handwritten invoices, and verbal task handoffs between departments — started causing real problems. Double bookings, billing errors, and miscommunication between housekeeping, catering, and the front desk became more frequent as the hotel grew.</p>
+  <p>To address this, Grand Stay partnered with TechBridge Solutions to design and build a centralised Hotel Management System — a single platform connecting guests, staff, vendors, and administrators, replacing the old paper trail with real-time, role-based access for everyone involved.</p>
+</section>
+
+<section style="padding-top:0;">
+  <h2 class="sec-title">What We Stand For</h2>
+  <div class="value-grid">
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h4>Reliability</h4>
+      <p>Every booking, task, and payment is tracked accurately — no more lost paperwork or missed handoffs.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💬</div>
+      <h4>Transparency</h4>
+      <p>Guests, staff, and vendors all see clear, real-time status on everything that concerns them.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌱</div>
+      <h4>Growth-Ready</h4>
+      <p>Built to scale with the hotel — from a handful of rooms to a full multi-department operation.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <h2 class="sec-title">Our Journey</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-year">Early Years</div>
+      <h4>Grand Stay Opens Its Doors</h4>
+      <p>Started as a single-property hotel offering daily and weekly room bookings to local and visiting guests.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-year">Growth Phase</div>
+      <h4>Expanded Services</h4>
+      <p>Added catering, event spaces, and a network of external vendors for laundry, maintenance, and transport.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-year">Recent</div>
+      <h4>Manual Operations Reach Their Limit</h4>
+      <p>Paper-based reservations, billing, and staff coordination began causing delays and errors as demand increased.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-year">Today</div>
+      <h4>Hotel Management System Launch</h4>
+      <p>Partnered with TechBridge Solutions to deliver a centralised platform connecting every part of hotel operations.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="team-band">
+    <h3>Built by TechBridge Solutions</h3>
+    <p>The Grand Stay Hotel Management System was designed and developed by TechBridge Solutions, an IT consulting team focused on practical, role-based software for small and growing businesses in the hospitality sector.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">Grand <span>Stay</span></div>
+      <p>A centralised hotel management platform connecting guests, staff, vendors, and administrators at Grand Stay Hotel &amp; Residences.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Portals</h5>
+      <a href="portal-select.html?role=guest">Guest Login</a>
+      <a href="portal-select.html?role=staff">Staff Login</a>
+      <a href="portal-select.html?role=vendor">Vendor Login</a>
+      <a href="portal-select.html?role=admin">Admin Login</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="contact.html">123 Grand Stay Avenue</a>
+      <a href="contact.html">+60 3-1234 5678</a>
+      <a href="contact.html">hello@grandstay.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — Developed by TechBridge Solutions</div>
+</footer>
+
+</body>
+</html>

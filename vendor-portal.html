@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay HMS — Vendor Portal</title>
+<style>
+  :root{--emerald:#234F3D;--emerald-light:#2e6b52;--gold:#C9A84C;--gold-light:#e0bc6a;--ivory:#FFF8E7;--charcoal:#1A1A1A;--beige:#DCCFB8;--beige-dark:#c9b99e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:#f4f4f1;min-height:100vh;display:flex;flex-direction:column;}
+  nav{background:var(--charcoal);display:flex;align-items:center;padding:0 32px;height:58px;}
+  .nav-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .nav-brand span{color:var(--ivory);}
+  .nav-links{display:flex;}
+  .nav-links a{color:var(--beige);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:0 16px;height:58px;display:flex;align-items:center;border-bottom:3px solid transparent;transition:.2s;cursor:pointer;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
+  .nav-user{color:var(--beige);font-size:12px;margin-left:24px;display:flex;align-items:center;gap:10px;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:#7a5c2e;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:bold;}
+  .logout-btn{color:var(--beige-dark);font-size:11px;text-decoration:none;letter-spacing:1px;border:1px solid #444;padding:5px 12px;border-radius:4px;margin-left:8px;}
+  .logout-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+  .portal-banner{background:var(--charcoal);border-bottom:3px solid var(--gold);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .portal-banner h1{color:var(--ivory);font-size:22px;font-weight:400;}
+  .portal-banner h1 span{color:var(--gold);}
+  .portal-banner p{color:#888;font-size:13px;margin-top:4px;}
+  .banner-badge{background:rgba(201,168,76,0.12);border:1px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:20px;font-size:12px;letter-spacing:1px;}
+
+  .status-banner{padding:14px 40px;display:flex;align-items:center;gap:12px;font-size:13px;}
+  .status-banner.verified{background:#eaf4ee;color:#2d7a4f;border-bottom:1px solid #c8e3d2;}
+  .status-banner.pending{background:#fff8e0;color:#b07d10;border-bottom:1px solid #f0dca0;}
+
+  .content{padding:32px 40px;flex:1;}
+  .tabs-row{display:flex;gap:8px;margin-bottom:24px;}
+  .tab-btn{padding:10px 22px;border-radius:8px;border:1.5px solid var(--beige-dark);background:#fff;font-size:13px;color:#666;cursor:pointer;font-family:inherit;transition:.2s;}
+  .tab-btn:hover{border-color:var(--gold);}
+  .tab-btn.active{background:var(--emerald);color:#fff;border-color:var(--emerald);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+  .stat-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-top:4px solid var(--gold);}
+  .stat-card .num{font-size:26px;font-weight:bold;color:var(--charcoal);}
+  .stat-card .lbl{font-size:11px;color:#999;margin-top:6px;letter-spacing:1px;text-transform:uppercase;}
+
+  .tbl-wrap{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:24px;}
+  .tbl-head{padding:18px 22px;border-bottom:1px solid #eee;font-size:15px;color:var(--charcoal);}
+  table{width:100%;border-collapse:collapse;}
+  th{background:#f8f8f6;color:#777;padding:11px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:left;}
+  td{padding:12px 18px;font-size:13px;border-bottom:1px solid #f0f0ec;color:#444;}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:3px 12px;border-radius:12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+  .p-green{background:#eaf4ee;color:#2d7a4f;}
+  .p-yellow{background:#fff8e0;color:#b07d10;}
+  .p-blue{background:#e8f0fe;color:#2d5fb8;}
+
+  .form-box{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 8px rgba(0,0,0,.05);max-width:600px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:inherit;outline:none;}
+  .field input:focus,.field select:focus{border-color:var(--emerald);}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .btn-submit{padding:12px 28px;background:var(--emerald);color:#fff;border:none;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;}
+  .btn-submit:hover{background:var(--emerald-light);}
+
+  .footer{background:var(--charcoal);color:var(--beige);text-align:center;padding:14px;font-size:12px;}
+  .footer span{color:var(--gold);}
+  .toast{position:fixed;bottom:28px;right:28px;background:var(--emerald);color:#fff;padding:14px 22px;border-radius:10px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.2);display:none;z-index:999;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Grand <span>Stay</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="showPanel('overview',this)">Overview</a>
+    <a onclick="showPanel('services',this)">Service Log</a>
+    <a onclick="showPanel('payments',this)">Payments</a>
+    <a onclick="showPanel('profile',this)">Business Profile</a>
+  </div>
+  <div class="nav-user">
+    <div class="avatar">V</div>
+    <span id="userName">Vendor</span>
+    <a href="login.html" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="portal-banner">
+  <div>
+    <h1>Vendor <span>Workspace</span></h1>
+    <p>Track service requests, contracts, and monthly payments.</p>
+  </div>
+  <div class="banner-badge">🤝 Vendor Portal</div>
+</div>
+
+<div class="status-banner verified">
+  ✅ &nbsp;<strong>SparkleLaundry</strong> — Verified Vendor Partner since 12 Sep 2025
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">45</div><div class="lbl">Services This Month</div></div>
+      <div class="stat-card"><div class="num">RM 25</div><div class="lbl">Rate Per Hour</div></div>
+      <div class="stat-card"><div class="num">RM 1,125</div><div class="lbl">Pending Payment</div></div>
+      <div class="stat-card"><div class="num">4.7 / 5</div><div class="lbl">Performance Rating</div></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-head">Contract Status</div>
+      <table>
+        <thead><tr><th>Field</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Vendor ID</td><td>V001</td></tr>
+          <tr><td>Business Name</td><td>SparkleLaundry</td></tr>
+          <tr><td>Service Category</td><td>Laundry Services</td></tr>
+          <tr><td>Contract Status</td><td><span class="pill p-green">Active</span></td></tr>
+          <tr><td>Approved On</td><td>12 September 2025</td></tr>
+          <tr><td>Next Settlement Date</td><td>30 November 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-head">Recent Service Assignments</div>
+      <table>
+        <thead><tr><th>Date</th><th>Room</th><th>Service</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>26 Nov 2025</td><td>Room 201</td><td>Laundry Pickup</td><td><span class="pill p-green">Completed</span></td></tr>
+          <tr><td>25 Nov 2025</td><td>Room 103</td><td>Laundry Pickup</td><td><span class="pill p-green">Completed</span></td></tr>
+          <tr><td>24 Nov 2025</td><td>Room 301</td><td>Laundry Pickup</td><td><span class="pill p-blue">In Progress</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SERVICE LOG -->
+  <div class="panel" id="panel-services">
+    <div class="form-box">
+      <h3 style="margin-bottom:18px;color:var(--charcoal);">Submit Service Record</h3>
+      <div class="grid-2">
+        <div class="field"><label>Room / Area</label><input type="text" placeholder="e.g. Room 201"></div>
+        <div class="field"><label>Service Date</label><input type="date"></div>
+      </div>
+      <div class="field"><label>Service Type</label>
+        <select><option>Laundry Pickup</option><option>Laundry Delivery</option><option>Special Cleaning</option></select>
+      </div>
+      <div class="field"><label>Hours Spent</label><input type="number" placeholder="e.g. 2"></div>
+      <div class="field"><label>Notes</label><textarea placeholder="Service details..."></textarea></div>
+      <button class="btn-submit" onclick="showToast('Service record submitted for admin review.')">Submit Record →</button>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:24px;">
+      <div class="tbl-head">Service History</div>
+      <table>
+        <thead><tr><th>Date</th><th>Room</th><th>Type</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>26 Nov</td><td>201</td><td>Pickup</td><td>1.5</td><td><span class="pill p-green">Verified</span></td></tr>
+          <tr><td>25 Nov</td><td>103</td><td>Pickup</td><td>1.0</td><td><span class="pill p-green">Verified</span></td></tr>
+          <tr><td>24 Nov</td><td>301</td><td>Delivery</td><td>2.0</td><td><span class="pill p-yellow">Pending Review</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAYMENTS -->
+  <div class="panel" id="panel-payments">
+    <div class="tbl-wrap">
+      <div class="tbl-head">Monthly Payment Statements</div>
+      <table>
+        <thead><tr><th>Month</th><th>Services</th><th>Rate</th><th>Total Due</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>November 2025</td><td>45</td><td>RM 25/hr</td><td>RM 1,125</td><td><span class="pill p-yellow">Pending</span></td></tr>
+          <tr><td>October 2025</td><td>38</td><td>RM 25/hr</td><td>RM 950</td><td><span class="pill p-green">Paid</span></td></tr>
+          <tr><td>September 2025</td><td>20</td><td>RM 25/hr</td><td>RM 500</td><td><span class="pill p-green">Paid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="panel" id="panel-profile">
+    <div class="form-box">
+      <h3 style="margin-bottom:18px;color:var(--charcoal);">Business Profile</h3>
+      <div class="grid-2">
+        <div class="field"><label>Business Name</label><input type="text" value="SparkleLaundry"></div>
+        <div class="field"><label>Service Category</label><input type="text" value="Laundry Services"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Contact Person</label><input type="text" value="Mr. Lim Wei Sheng"></div>
+        <div class="field"><label>Phone</label><input type="text" value="+60 12-345 6789"></div>
+      </div>
+      <div class="field"><label>Service Rate (RM / hr)</label><input type="text" value="25"></div>
+      <button class="btn-submit" onclick="showToast('Profile updated successfully.')">Save Changes →</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — TechBridge Solutions</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  (function(){
+    const role = sessionStorage.getItem('gs_role');
+    if(!role) { window.location.href = 'login.html'; return; }
+    if(role !== 'vendor') { window.location.href = role+'-portal.html'; return; }
+  })();
+
+  function showPanel(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✅ ' + msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3000);
+  }
+</script>
+</body>
+</html>

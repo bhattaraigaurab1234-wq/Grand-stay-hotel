@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay HMS — Register</title>
+<style>
+  :root {
+    --emerald:#234F3D; --emerald-light:#2e6b52;
+    --gold:#C9A84C; --gold-light:#e0bc6a;
+    --ivory:#FFF8E7; --charcoal:#1A1A1A;
+    --beige:#DCCFB8; --beige-dark:#c9b99e;
+    --error:#b94040;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);min-height:100vh;display:flex;flex-direction:column;}
+  .topbar{background:var(--charcoal);padding:10px 40px;display:flex;align-items:center;gap:14px;}
+  .topbar-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);}
+  .topbar span{color:var(--beige);font-size:13px;letter-spacing:2px;text-transform:uppercase;}
+  .topbar a{color:var(--gold);font-size:12px;margin-left:auto;text-decoration:none;letter-spacing:1px;}
+  .topbar a:hover{color:var(--ivory);}
+
+  .page-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 24px;}
+  .card{background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(35,79,61,0.10);width:100%;max-width:640px;overflow:hidden;}
+  .card-header{background:var(--emerald);padding:36px 44px 28px;}
+  .card-header .eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+  .card-header h2{color:var(--ivory);font-size:26px;font-weight:400;}
+  .card-header p{color:var(--beige);font-size:14px;margin-top:6px;}
+  .card-body{padding:36px 44px;}
+
+  .role-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:32px;}
+  .role-tab{border:1.5px solid var(--beige-dark);background:#fafafa;border-radius:10px;padding:12px 4px;cursor:pointer;text-align:center;transition:all .2s;}
+  .role-tab:hover{border-color:var(--gold);}
+  .role-tab.active{background:var(--emerald);border-color:var(--emerald);}
+  .role-tab .tab-icon{font-size:22px;display:block;margin-bottom:4px;}
+  .role-tab .tab-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--charcoal);}
+  .role-tab.active .tab-label{color:var(--ivory);}
+
+  .section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--beige);}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--beige-dark);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--charcoal);transition:border-color .2s;outline:none;}
+  .field input:focus,.field select:focus{border-color:var(--emerald);}
+  .field input.err{border-color:var(--error);}
+  .field .err-msg{color:var(--error);font-size:11px;margin-top:4px;display:none;}
+
+  .role-block{display:none;}
+  .role-block.show{display:block;}
+
+  .terms{display:flex;align-items:flex-start;gap:10px;margin-bottom:22px;font-size:13px;color:#666;line-height:1.5;}
+  .terms input{margin-top:3px;accent-color:var(--emerald);}
+
+  .btn-primary{width:100%;padding:14px;background:var(--emerald);color:var(--ivory);border:none;border-radius:8px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;font-family:inherit;}
+  .btn-primary:hover{background:var(--emerald-light);}
+
+  .login-link{text-align:center;font-size:13px;color:#777;margin-top:18px;}
+  .login-link a{color:var(--emerald);text-decoration:none;font-weight:bold;}
+  .login-link a:hover{color:var(--gold);}
+
+  .success-banner{display:none;background:#edf7f2;border:1px solid #a8d5be;border-radius:10px;padding:18px 20px;text-align:center;margin-bottom:20px;}
+  .success-banner .s-icon{font-size:32px;margin-bottom:8px;}
+  .success-banner h3{color:var(--emerald);margin-bottom:6px;}
+  .success-banner p{color:#555;font-size:14px;}
+  .success-banner a{color:var(--emerald);font-weight:bold;text-decoration:none;}
+
+  .footer{background:var(--charcoal);color:var(--beige);text-align:center;padding:14px;font-size:12px;letter-spacing:1px;}
+  .footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-dot"></div>
+  <span>Grand Stay — Registration</span>
+  <a href="login.html">← Back to Login</a>
+</div>
+
+<div class="page-wrap">
+  <div class="card">
+    <div class="card-header">
+      <p class="eyebrow">New Account</p>
+      <h2>Create your Grand Stay account</h2>
+      <p>Select your role and fill in your details to get started.</p>
+    </div>
+    <div class="card-body">
+
+      <div class="success-banner" id="successBanner">
+        <div class="s-icon">✅</div>
+        <h3>Account Created Successfully!</h3>
+        <p>Your account has been registered. <a href="login.html">Sign in here →</a></p>
+      </div>
+
+      <div class="role-tabs">
+        <div class="role-tab active" onclick="selectRole('guest',this)">
+          <span class="tab-icon">🏨</span><span class="tab-label">Guest</span>
+        </div>
+        <div class="role-tab" onclick="selectRole('admin',this)">
+          <span class="tab-icon">🛡</span><span class="tab-label">Admin</span>
+        </div>
+        <div class="role-tab" onclick="selectRole('staff',this)">
+          <span class="tab-icon">👷</span><span class="tab-label">Staff</span>
+        </div>
+        <div class="role-tab" onclick="selectRole('vendor',this)">
+          <span class="tab-icon">🤝</span><span class="tab-label">Vendor</span>
+        </div>
+      </div>
+
+      <form id="regForm" onsubmit="handleRegister(event)">
+        <input type="hidden" id="roleInput" value="guest">
+
+        <p class="section-label">Personal Information</p>
+        <div class="grid-2">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="First name">
+            <div class="err-msg" id="fnameErr">Required.</div>
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Last name">
+            <div class="err-msg" id="lnameErr">Required.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="err-msg" id="emailErr">Valid email required.</div>
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+60 12-345 6789">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Min. 8 characters">
+            <div class="err-msg" id="passErr">Min. 8 characters required.</div>
+          </div>
+          <div class="field">
+            <label>Confirm Password</label>
+            <input type="password" id="confirm" placeholder="Repeat password">
+            <div class="err-msg" id="confirmErr">Passwords do not match.</div>
+          </div>
+        </div>
+
+        <!-- GUEST -->
+        <div class="role-block show" id="block-guest">
+          <p class="section-label">Guest Details</p>
+          <div class="grid-2">
+            <div class="field"><label>Nationality</label><input type="text" id="nationality" placeholder="e.g. Malaysian"></div>
+            <div class="field"><label>ID / Passport No.</label><input type="text" id="passport" placeholder="Passport or IC number"></div>
+          </div>
+          <div class="field"><label>Address</label><input type="text" id="address" placeholder="Full home address"></div>
+          <div class="field"><label>Preferred Payment Method</label>
+            <select id="payMethod">
+              <option value="">— Select —</option>
+              <option>Credit / Debit Card</option>
+              <option>Online Banking (FPX)</option>
+              <option>E-Wallet (Touch 'n Go / GrabPay)</option>
+              <option>Cash on Arrival</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div class="role-block" id="block-admin">
+          <p class="section-label">Admin Details</p>
+          <div class="grid-2">
+            <div class="field"><label>Staff ID</label><input type="text" id="adminId" placeholder="e.g. ADM-001"></div>
+            <div class="field"><label>Access Level</label>
+              <select id="accessLevel">
+                <option value="">— Select —</option>
+                <option>Super Admin</option>
+                <option>Hotel Manager</option>
+                <option>Operations Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Department</label>
+            <select id="adminDept">
+              <option value="">— Select —</option>
+              <option>General Management</option>
+              <option>Finance &amp; Billing</option>
+              <option>Front Office</option>
+              <option>Human Resources</option>
+            </select>
+          </div>
+          <div class="field"><label>Admin Registration Code</label><input type="text" id="adminCode" placeholder="Enter code provided by hotel management"></div>
+        </div>
+
+        <!-- STAFF -->
+        <div class="role-block" id="block-staff">
+          <p class="section-label">Staff Details</p>
+          <div class="grid-2">
+            <div class="field"><label>Staff ID</label><input type="text" id="staffId" placeholder="e.g. STF-045"></div>
+            <div class="field"><label>Role / Department</label>
+              <select id="staffRole">
+                <option value="">— Select —</option>
+                <option>Front Desk Officer</option>
+                <option>Housekeeping</option>
+                <option>Maintenance</option>
+                <option>Catering</option>
+                <option>Event Services</option>
+                <option>Marketing</option>
+                <option>Sales</option>
+                <option>Billing</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Shift</label>
+              <select id="staffShift">
+                <option value="">— Select —</option>
+                <option>Morning (6am – 2pm)</option>
+                <option>Afternoon (2pm – 10pm)</option>
+                <option>Night (10pm – 6am)</option>
+              </select>
+            </div>
+            <div class="field"><label>Date Joined</label><input type="date" id="dateJoined"></div>
+          </div>
+        </div>
+
+        <!-- VENDOR -->
+        <div class="role-block" id="block-vendor">
+          <p class="section-label">Vendor / Business Details</p>
+          <div class="field"><label>Business / Company Name</label><input type="text" id="bizName" placeholder="Registered company name"></div>
+          <div class="grid-2">
+            <div class="field"><label>Service Category</label>
+              <select id="serviceCategory">
+                <option value="">— Select —</option>
+                <option>Laundry Services</option>
+                <option>Catering Supplies</option>
+                <option>Cleaning Services</option>
+                <option>Transport / Airport Pickup</option>
+                <option>Entertainment</option>
+                <option>Maintenance Contractors</option>
+                <option>Spa &amp; Wellness</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Service Rate (RM / hr)</label><input type="number" id="serviceRate" placeholder="e.g. 85"></div>
+          </div>
+          <div class="field"><label>Business Registration Number</label><input type="text" id="bizReg" placeholder="SSM / Registration No."></div>
+          <div class="field" style="background:#fffbf0;border:1px solid #f0d98a;border-radius:8px;padding:12px 14px;font-size:13px;color:#7a6020;">
+            ⚠️ Your vendor account will be reviewed and verified by Grand Stay management before activation. You will be notified by email once approved.
+          </div>
+        </div>
+
+        <div class="terms" style="margin-top:24px;">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to the Grand Stay <a href="#" style="color:var(--emerald);">Terms of Service</a> and <a href="#" style="color:var(--emerald);">Privacy Policy</a>.</label>
+        </div>
+        <div class="err-msg" id="termsErr" style="display:none;margin-bottom:14px;color:var(--error);font-size:12px;">You must accept the terms to continue.</div>
+
+        <button type="submit" class="btn-primary">Create Account →</button>
+      </form>
+
+      <div class="login-link">Already have an account? <a href="login.html">Sign in here</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — Developed by TechBridge Solutions</div>
+
+<script>
+  let currentRole = 'guest';
+  const roles = ['guest','admin','staff','vendor'];
+
+  function selectRole(role, el) {
+    currentRole = role;
+    document.getElementById('roleInput').value = role;
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    roles.forEach(r => {
+      document.getElementById('block-'+r).classList.toggle('show', r === role);
+    });
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const checks = [
+      ['fname',    v => v.trim().length > 0,               'fnameErr'],
+      ['lname',    v => v.trim().length > 0,               'lnameErr'],
+      ['email',    v => v.includes('@') && v.includes('.'), 'emailErr'],
+      ['password', v => v.length >= 8,                      'passErr'],
+    ];
+
+    checks.forEach(([id, fn, errId]) => {
+      const inp = document.getElementById(id);
+      const err = document.getElementById(errId);
+      const ok  = fn(inp.value);
+      inp.classList.toggle('err', !ok);
+      err.style.display = ok ? 'none' : 'block';
+      if (!ok) valid = false;
+    });
+
+    const pass = document.getElementById('password').value;
+    const conf = document.getElementById('confirm').value;
+    const confErr = document.getElementById('confirmErr');
+    if (pass !== conf) {
+      document.getElementById('confirm').classList.add('err');
+      confErr.style.display = 'block';
+      valid = false;
+    } else {
+      confErr.style.display = 'none';
+    }
+
+    const terms = document.getElementById('terms');
+    const termsErr = document.getElementById('termsErr');
+    if (!terms.checked) {
+      termsErr.style.display = 'block';
+      valid = false;
+    } else {
+      termsErr.style.display = 'none';
+    }
+
+    if (!valid) return;
+
+    document.getElementById('regForm').style.display = 'none';
+    document.querySelector('.role-tabs').style.display = 'none';
+    document.getElementById('successBanner').style.display = 'block';
+  }
+</script>
+</body>
+</html>

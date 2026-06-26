@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay Hotel &amp; Residences</title>
+<style>
+  :root{
+    --emerald:#234F3D; --emerald-light:#2e6b52;
+    --gold:#C9A84C; --gold-light:#e0bc6a;
+    --ivory:#FFF8E7; --charcoal:#1A1A1A;
+    --beige:#DCCFB8; --beige-dark:#c9b99e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);color:var(--charcoal);}
+  a{text-decoration:none;}
+
+  header{background:var(--charcoal);position:sticky;top:0;z-index:100;}
+  .nav-wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;padding:0 32px;height:64px;}
+  .brand{color:var(--gold);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .brand span{color:var(--ivory);}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links a{color:var(--beige);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;border-radius:6px;transition:.2s;}
+  .nav-links a:hover{color:var(--gold);background:rgba(255,255,255,.04);}
+  .nav-links a.active{color:var(--gold);}
+  .btn-portal{background:var(--gold);color:var(--charcoal);padding:10px 22px;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;margin-left:14px;transition:.2s;}
+  .btn-portal:hover{background:var(--gold-light);}
+
+  .hero{background:linear-gradient(135deg,var(--emerald) 0%, #1c3f31 100%);position:relative;overflow:hidden;padding:90px 32px 110px;text-align:center;}
+  .hero::before{content:'';position:absolute;width:460px;height:460px;border-radius:50%;border:70px solid rgba(201,168,76,0.08);top:-160px;left:-140px;}
+  .hero::after{content:'';position:absolute;width:340px;height:340px;border-radius:50%;border:50px solid rgba(201,168,76,0.06);bottom:-140px;right:-100px;}
+  .hero-inner{position:relative;max-width:760px;margin:0 auto;}
+  .hero-eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;}
+  .hero h1{color:var(--ivory);font-size:46px;font-weight:400;line-height:1.25;margin-bottom:18px;}
+  .hero h1 span{color:var(--gold);font-style:italic;}
+  .hero p{color:var(--beige);font-size:16px;line-height:1.7;max-width:560px;margin:0 auto 36px;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--charcoal);padding:15px 32px;border-radius:8px;font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;transition:.2s;}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-secondary{background:transparent;color:var(--ivory);border:1.5px solid rgba(255,248,231,0.4);padding:15px 32px;border-radius:8px;font-size:14px;letter-spacing:1px;text-transform:uppercase;transition:.2s;}
+  .btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+
+  section{padding:80px 32px;max-width:1180px;margin:0 auto;}
+  .sec-eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:10px;}
+  .sec-title{font-size:30px;font-weight:400;text-align:center;margin-bottom:14px;color:var(--charcoal);}
+  .sec-sub{font-size:15px;color:#777;text-align:center;max-width:600px;margin:0 auto 56px;line-height:1.7;}
+
+  .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .role-card{background:#fff;border-radius:14px;padding:32px 26px;text-align:center;box-shadow:0 4px 24px rgba(35,79,61,0.07);transition:.25s;border:1px solid transparent;}
+  .role-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 10px 32px rgba(201,168,76,0.18);}
+  .role-icon{font-size:40px;margin-bottom:16px;}
+  .role-card h3{font-size:17px;margin-bottom:8px;color:var(--charcoal);}
+  .role-card p{font-size:13px;color:#888;line-height:1.6;margin-bottom:18px;}
+  .role-link{display:inline-block;color:var(--emerald);font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;border-bottom:2px solid var(--gold);padding-bottom:3px;}
+  .role-link:hover{color:var(--gold);}
+
+  .highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .highlight-card{background:var(--emerald);border-radius:14px;padding:30px 26px;color:var(--ivory);}
+  .highlight-card .h-icon{font-size:30px;margin-bottom:14px;}
+  .highlight-card h4{font-size:16px;margin-bottom:10px;color:var(--gold);}
+  .highlight-card p{font-size:13px;line-height:1.7;color:var(--beige);}
+
+  .room-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .room-mini{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.06);}
+  .room-mini-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:38px;}
+  .rm1{background:linear-gradient(135deg,#2a5c46,#1a3d2e);}
+  .rm2{background:linear-gradient(135deg,#3d3020,#2a2015);}
+  .rm3{background:linear-gradient(135deg,#1e3a5f,#122540);}
+  .rm4{background:linear-gradient(135deg,#5c3d2e,#3d2718);}
+  .room-mini-body{padding:14px 16px;}
+  .room-mini-body .rt{font-size:14px;color:var(--charcoal);margin-bottom:4px;}
+  .room-mini-body .rp{font-size:12px;color:#999;}
+
+  .stats-bar{background:var(--charcoal);padding:48px 32px;}
+  .stats-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .stat{color:var(--ivory);}
+  .stat .num{font-size:34px;color:var(--gold);font-weight:bold;}
+  .stat .lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--beige);margin-top:6px;}
+
+  .cta-band{background:var(--gold);text-align:center;padding:56px 32px;}
+  .cta-band h2{font-size:26px;color:var(--charcoal);margin-bottom:14px;font-weight:400;}
+  .cta-band p{color:#3a2f10;font-size:14px;margin-bottom:26px;}
+  .btn-dark{background:var(--charcoal);color:var(--ivory);padding:14px 32px;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;}
+  .btn-dark:hover{background:#000;}
+
+  footer{background:var(--charcoal);padding:48px 32px 24px;}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;}
+  .footer-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .footer-brand span{color:var(--ivory);}
+  .footer-col p{color:#888;font-size:13px;line-height:1.8;}
+  .footer-col h5{color:var(--beige);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+  .footer-col a{display:block;color:#999;font-size:13px;margin-bottom:9px;transition:.2s;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid #333;padding-top:20px;text-align:center;color:#666;font-size:12px;letter-spacing:1px;}
+  .footer-bottom span{color:var(--gold);}
+
+  @media (max-width:900px){
+    .role-grid{grid-template-columns:repeat(2,1fr);}
+    .highlight-grid{grid-template-columns:1fr;}
+    .room-strip{grid-template-columns:repeat(2,1fr);}
+    .stats-inner{grid-template-columns:repeat(2,1fr);}
+    .footer-inner{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Grand <span>Stay</span></div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="portal-select.html" class="btn-portal">Portal Login →</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Hotel &amp; Residences</p>
+    <h1>Experience luxury, comfort,<br> and <span>seamless management</span> at Grand Stay</h1>
+    <p>From effortless room bookings to real-time staff coordination and vendor management, Grand Stay brings every part of your hotel experience onto one connected platform.</p>
+    <div class="hero-ctas">
+      <a href="portal-select.html" class="btn-primary">Access Your Portal →</a>
+      <a href="services.html" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <p class="sec-eyebrow">Get Started</p>
+  <h2 class="sec-title">Who are you visiting us as?</h2>
+  <p class="sec-sub">Grand Stay's management system serves four kinds of users. Choose your role to sign in or register for the right portal.</p>
+  <div class="role-grid">
+    <div class="role-card">
+      <div class="role-icon">🏨</div>
+      <h3>Guest</h3>
+      <p>Book rooms, request services, view invoices and manage your stay.</p>
+      <a href="portal-select.html?role=guest" class="role-link">Continue as Guest →</a>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">👷</div>
+      <h3>Staff</h3>
+      <p>View assigned tasks, update progress, and check your shift schedule.</p>
+      <a href="portal-select.html?role=staff" class="role-link">Continue as Staff →</a>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🤝</div>
+      <h3>Vendor</h3>
+      <p>Register your services, log completed work, and track payments.</p>
+      <a href="portal-select.html?role=vendor" class="role-link">Continue as Vendor →</a>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🛡</div>
+      <h3>Admin</h3>
+      <p>Oversee reservations, staff, vendors, billing, and business reports.</p>
+      <a href="portal-select.html?role=admin" class="role-link">Continue as Admin →</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <p class="sec-eyebrow">Why Grand Stay</p>
+  <h2 class="sec-title">Built around what each role actually needs</h2>
+  <p class="sec-sub">No more logbooks, scattered spreadsheets, or missed messages — every department works from the same live system.</p>
+  <div class="highlight-grid">
+    <div class="highlight-card">
+      <div class="h-icon">⚡</div>
+      <h4>Real-Time Updates</h4>
+      <p>Bookings, task statuses, and vendor approvals reflect instantly across every portal — no more waiting on phone calls or paper notes.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="h-icon">🔒</div>
+      <h4>Secure by Role</h4>
+      <p>Guests, staff, vendors, and admins each see only what's relevant to them, with credentials verified at every login.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="h-icon">📊</div>
+      <h4>Clear Reporting</h4>
+      <p>Occupancy, revenue, and staff performance are always visible to management — no manual report compiling required.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <p class="sec-eyebrow">Accommodation</p>
+  <h2 class="sec-title">A room for every stay</h2>
+  <p class="sec-sub">From a short business stopover to an extended monthly stay, Grand Stay has a room type to match.</p>
+  <div class="room-strip">
+    <div class="room-mini">
+      <div class="room-mini-img rm1">🛏</div>
+      <div class="room-mini-body"><div class="rt">Standard Room</div><div class="rp">From RM 30 / hour</div></div>
+    </div>
+    <div class="room-mini">
+      <div class="room-mini-img rm2">🛎</div>
+      <div class="room-mini-body"><div class="rt">Deluxe Suite</div><div class="rp">From RM 50 / hour</div></div>
+    </div>
+    <div class="room-mini">
+      <div class="room-mini-img rm3">👑</div>
+      <div class="room-mini-body"><div class="rt">Presidential Suite</div><div class="rp">From RM 100 / hour</div></div>
+    </div>
+    <div class="room-mini">
+      <div class="room-mini-img rm4">✨</div>
+      <div class="room-mini-body"><div class="rt">Family Suite</div><div class="rp">From RM 70 / hour</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="num">75%</div><div class="lbl">Current Occupancy</div></div>
+    <div class="stat"><div class="num">46</div><div class="lbl">Staff Across Departments</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">Active Vendor Partners</div></div>
+    <div class="stat"><div class="num">4.8 / 5</div><div class="lbl">Guest Satisfaction</div></div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Ready to manage your stay or your work at Grand Stay?</h2>
+  <p>Sign in to your portal or create a new account in under two minutes.</p>
+  <a href="portal-select.html" class="btn-dark">Go to Portal Login →</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">Grand <span>Stay</span></div>
+      <p>A centralised hotel management platform connecting guests, staff, vendors, and administrators at Grand Stay Hotel &amp; Residences.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Portals</h5>
+      <a href="portal-select.html?role=guest">Guest Login</a>
+      <a href="portal-select.html?role=staff">Staff Login</a>
+      <a href="portal-select.html?role=vendor">Vendor Login</a>
+      <a href="portal-select.html?role=admin">Admin Login</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="contact.html">123 Grand Stay Avenue</a>
+      <a href="contact.html">+60 3-1234 5678</a>
+      <a href="contact.html">hello@grandstay.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — Developed by TechBridge Solutions</div>
+</footer>
+
+</body>
+</html>

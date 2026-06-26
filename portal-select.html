@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay — Select Your Portal</title>
+<style>
+  :root{
+    --emerald:#234F3D; --emerald-light:#2e6b52;
+    --gold:#C9A84C; --gold-light:#e0bc6a;
+    --ivory:#FFF8E7; --charcoal:#1A1A1A;
+    --beige:#DCCFB8; --beige-dark:#c9b99e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);color:var(--charcoal);min-height:100vh;display:flex;flex-direction:column;}
+  a{text-decoration:none;}
+
+  header{background:var(--charcoal);}
+  .nav-wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;padding:0 32px;height:60px;}
+  .brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .brand span{color:var(--ivory);}
+  .back-link{color:var(--beige);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .back-link:hover{color:var(--gold);}
+
+  .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;}
+  .eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  h1{font-size:32px;font-weight:400;margin-bottom:10px;text-align:center;}
+  .sub{color:#777;font-size:14px;text-align:center;max-width:480px;margin-bottom:48px;line-height:1.7;}
+
+  .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1000px;width:100%;}
+  .role-card{background:#fff;border-radius:16px;padding:34px 24px;text-align:center;box-shadow:0 4px 24px rgba(35,79,61,0.07);cursor:pointer;border:2px solid transparent;transition:.25s;}
+  .role-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 36px rgba(201,168,76,0.2);}
+  .role-card.selected{border-color:var(--emerald);background:#f3f9f5;}
+  .role-icon{font-size:42px;margin-bottom:16px;}
+  .role-card h3{font-size:17px;margin-bottom:8px;}
+  .role-card p{font-size:13px;color:#888;line-height:1.6;}
+
+  .action-row{margin-top:42px;display:flex;gap:14px;align-items:center;}
+  .btn-continue{background:var(--emerald);color:var(--ivory);padding:15px 40px;border-radius:8px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;border:none;cursor:pointer;font-family:inherit;transition:.2s;}
+  .btn-continue:hover{background:var(--emerald-light);}
+  .btn-continue:disabled{background:#ccc;cursor:not-allowed;}
+  .hint{color:#999;font-size:12px;margin-top:14px;text-align:center;}
+
+  footer{background:var(--charcoal);color:var(--beige);text-align:center;padding:16px;font-size:12px;letter-spacing:1px;}
+  footer span{color:var(--gold);}
+
+  @media (max-width:800px){ .role-grid{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Grand <span>Stay</span></div>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="eyebrow">Get Started</p>
+  <h1>Tell us who you are</h1>
+  <p class="sub">Select the role that matches you. We'll take you to the right sign-in screen for your portal.</p>
+
+  <div class="role-grid">
+    <div class="role-card" data-role="guest" onclick="selectRole('guest', this)">
+      <div class="role-icon">🏨</div>
+      <h3>Guest</h3>
+      <p>I want to book a room or manage my stay.</p>
+    </div>
+    <div class="role-card" data-role="staff" onclick="selectRole('staff', this)">
+      <div class="role-icon">👷</div>
+      <h3>Staff</h3>
+      <p>I work at Grand Stay and need my tasks.</p>
+    </div>
+    <div class="role-card" data-role="vendor" onclick="selectRole('vendor', this)">
+      <div class="role-icon">🤝</div>
+      <h3>Vendor</h3>
+      <p>I provide services to Grand Stay Hotel.</p>
+    </div>
+    <div class="role-card" data-role="admin" onclick="selectRole('admin', this)">
+      <div class="role-icon">🛡</div>
+      <h3>Admin</h3>
+      <p>I manage hotel operations and reporting.</p>
+    </div>
+  </div>
+
+  <div class="action-row">
+    <button class="btn-continue" id="continueBtn" disabled onclick="continueToLogin()">Continue →</button>
+  </div>
+  <p class="hint" id="hintText">Choose a role above to continue.</p>
+</div>
+
+<footer>&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — TechBridge Solutions</footer>
+
+<script>
+  let selected = null;
+
+  function selectRole(role, el) {
+    selected = role;
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('continueBtn').disabled = false;
+    document.getElementById('hintText').textContent = 'New here? You can register as a ' + role + ' on the next screen too.';
+  }
+
+  function continueToLogin() {
+    if (!selected) return;
+    window.location.href = 'login.html?role=' + selected;
+  }
+
+  // pre-select role if it arrived via query string (e.g. from homepage links)
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const r = params.get('role');
+    if (r) {
+      const card = document.querySelector('.role-card[data-role="'+r+'"]');
+      if (card) selectRole(r, card);
+    }
+  })();
+</script>
+</body>
+</html>

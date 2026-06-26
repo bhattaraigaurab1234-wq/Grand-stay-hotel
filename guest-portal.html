@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay — Guest Portal</title>
+<style>
+  :root{--emerald:#234F3D;--emerald-light:#2e6b52;--gold:#C9A84C;--gold-light:#e0bc6a;--ivory:#FFF8E7;--charcoal:#1A1A1A;--beige:#DCCFB8;--beige-dark:#c9b99e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);min-height:100vh;display:flex;flex-direction:column;}
+
+  nav{background:var(--charcoal);display:flex;align-items:center;padding:0 32px;height:58px;gap:0;}
+  .nav-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .nav-brand span{color:var(--ivory);}
+  .nav-links{display:flex;gap:0;}
+  .nav-links a{color:var(--beige);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:0 18px;height:58px;display:flex;align-items:center;border-bottom:3px solid transparent;transition:.2s;cursor:pointer;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
+  .nav-user{color:var(--beige);font-size:12px;margin-left:24px;display:flex;align-items:center;gap:10px;}
+  .nav-user .avatar{width:32px;height:32px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;}
+  .logout-btn{color:var(--beige-dark);font-size:11px;text-decoration:none;letter-spacing:1px;border:1px solid #444;padding:5px 12px;border-radius:4px;margin-left:8px;}
+  .logout-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+  .portal-banner{background:var(--emerald);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .portal-banner h1{color:var(--ivory);font-size:26px;font-weight:400;}
+  .portal-banner h1 span{color:var(--gold);}
+  .portal-banner p{color:var(--beige);font-size:14px;margin-top:4px;}
+  .banner-badge{background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:20px;font-size:12px;letter-spacing:1px;}
+
+  .main{flex:1;display:grid;grid-template-columns:220px 1fr;gap:0;}
+  .sidebar{background:#fff;border-right:1px solid var(--beige);padding:28px 0;}
+  .sidebar-item{display:flex;align-items:center;gap:12px;padding:13px 24px;cursor:pointer;transition:.2s;border-left:3px solid transparent;font-size:14px;color:#555;text-decoration:none;}
+  .sidebar-item:hover{background:var(--ivory);color:var(--emerald);}
+  .sidebar-item.active{background:var(--ivory);color:var(--emerald);border-left-color:var(--gold);font-weight:bold;}
+  .sidebar-item .si{font-size:18px;}
+  .sidebar-divider{height:1px;background:var(--beige);margin:12px 16px;}
+
+  .content{padding:36px 40px;overflow-y:auto;}
+
+  .section{display:none;}
+  .section.active{display:block;}
+  .section-title{font-size:20px;color:var(--charcoal);margin-bottom:6px;}
+  .section-sub{font-size:13px;color:#888;margin-bottom:28px;}
+
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+  .stat-card{background:#fff;border-radius:12px;padding:20px 22px;border-left:4px solid var(--gold);}
+  .stat-card .stat-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#999;margin-bottom:8px;}
+  .stat-card .stat-val{font-size:26px;color:var(--charcoal);font-weight:bold;}
+  .stat-card .stat-sub{font-size:12px;color:#aaa;margin-top:4px;}
+
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .room-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+  .room-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+  .room-img.r1{background:linear-gradient(135deg,#2a5c46,#1a3d2e);}
+  .room-img.r2{background:linear-gradient(135deg,#3d3020,#2a2015);}
+  .room-img.r3{background:linear-gradient(135deg,#1e3a5f,#122540);}
+  .room-img.r4{background:linear-gradient(135deg,#5c3d2e,#3d2718);}
+  .room-img.r5{background:linear-gradient(135deg,#2e4a3e,#1a2f27);}
+  .room-img.r6{background:linear-gradient(135deg,#4a3d1e,#302810);}
+  .room-body{padding:16px 18px;}
+  .room-type{font-size:15px;color:var(--charcoal);margin-bottom:4px;}
+  .room-badge{display:inline-block;font-size:10px;padding:3px 10px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+  .badge-avail{background:#eaf4ee;color:#2d7a4f;}
+  .badge-occ{background:#fdecea;color:#c0392b;}
+  .room-price{font-size:13px;color:#777;margin-bottom:12px;line-height:1.6;}
+  .btn-book{width:100%;padding:10px;background:var(--emerald);color:var(--ivory);border:none;border-radius:7px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:.2s;}
+  .btn-book:hover{background:var(--emerald-light);}
+  .btn-book:disabled{background:#ccc;cursor:not-allowed;}
+
+  .res-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+  .res-table th{background:var(--charcoal);color:var(--ivory);padding:12px 16px;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:left;}
+  .res-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--beige);color:#444;}
+  .res-table tr:last-child td{border-bottom:none;}
+  .status-pill{display:inline-block;padding:3px 12px;border-radius:12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+  .s-confirmed{background:#eaf4ee;color:#2d7a4f;}
+  .s-pending{background:#fff8e0;color:#b07d10;}
+  .s-cancelled{background:#fdecea;color:#c0392b;}
+  .s-completed{background:#e8f0fe;color:#2d5fb8;}
+  .action-btn{background:none;border:1px solid var(--beige-dark);padding:4px 12px;border-radius:6px;font-size:11px;cursor:pointer;color:var(--emerald);font-family:inherit;}
+  .action-btn:hover{background:var(--emerald);color:#fff;}
+
+  .form-box{background:#fff;border-radius:12px;padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.06);max-width:600px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--beige-dark);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--charcoal);outline:none;transition:.2s;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--emerald);}
+  .field textarea{resize:vertical;min-height:80px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .btn-submit{padding:13px 32px;background:var(--emerald);color:var(--ivory);border:none;border-radius:8px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:.2s;}
+  .btn-submit:hover{background:var(--emerald-light);}
+
+  .stars{font-size:26px;display:flex;gap:6px;margin-bottom:16px;cursor:pointer;}
+  .star{color:var(--beige-dark);transition:.2s;}
+  .star.lit{color:var(--gold);}
+
+  .invoice-box{background:#fff;border-radius:12px;padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.06);max-width:500px;}
+  .inv-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--beige);font-size:14px;color:#555;}
+  .inv-row.total{font-weight:bold;font-size:16px;color:var(--charcoal);border-bottom:none;padding-top:14px;}
+  .inv-header{margin-bottom:20px;}
+  .inv-header h3{color:var(--emerald);font-size:18px;}
+  .inv-header p{color:#999;font-size:13px;margin-top:4px;}
+  .btn-pay{margin-top:20px;padding:13px 32px;background:var(--gold);color:var(--charcoal);border:none;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;font-weight:bold;}
+  .btn-pay:hover{background:var(--gold-light);}
+
+  .toast{position:fixed;bottom:28px;right:28px;background:var(--emerald);color:var(--ivory);padding:14px 22px;border-radius:10px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.2);display:none;z-index:999;}
+
+  .footer{background:var(--charcoal);color:var(--beige);text-align:center;padding:14px;font-size:12px;letter-spacing:1px;}
+  .footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Grand <span>Stay</span></div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showSection('dashboard',this)">Dashboard</a>
+    <a href="#" onclick="showSection('rooms',this)">Book Room</a>
+    <a href="#" onclick="showSection('reservations',this)">My Reservations</a>
+    <a href="#" onclick="showSection('services',this)">Services</a>
+    <a href="#" onclick="showSection('invoice',this)">Invoice</a>
+    <a href="#" onclick="showSection('reviews',this)">Reviews</a>
+  </div>
+  <div class="nav-user">
+    <div class="avatar">G</div>
+    <span id="userName">Guest</span>
+    <a href="login.html" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="portal-banner">
+  <div>
+    <h1>Welcome back, <span id="bannerName">Guest</span></h1>
+    <p>Manage your bookings, request services, and explore Grand Stay.</p>
+  </div>
+  <div class="banner-badge">🏨 Guest Portal</div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    <a class="sidebar-item active" onclick="showSection('dashboard',this)" href="#"><span class="si">📊</span> Dashboard</a>
+    <a class="sidebar-item" onclick="showSection('rooms',this)" href="#"><span class="si">🛏</span> Book a Room</a>
+    <a class="sidebar-item" onclick="showSection('reservations',this)" href="#"><span class="si">📋</span> My Reservations</a>
+    <div class="sidebar-divider"></div>
+    <a class="sidebar-item" onclick="showSection('services',this)" href="#"><span class="si">🍽</span> Request Services</a>
+    <a class="sidebar-item" onclick="showSection('invoice',this)" href="#"><span class="si">🧾</span> Invoice</a>
+    <a class="sidebar-item" onclick="showSection('reviews',this)" href="#"><span class="si">⭐</span> Leave a Review</a>
+  </div>
+
+  <div class="content">
+
+    <div class="section active" id="sec-dashboard">
+      <h2 class="section-title">Dashboard Overview</h2>
+      <p class="section-sub">Your stay summary at a glance.</p>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">Total Stays</div><div class="stat-val">4</div><div class="stat-sub">Since account created</div></div>
+        <div class="stat-card"><div class="stat-label">Active Booking</div><div class="stat-val">1</div><div class="stat-sub">Room 201 — Daily</div></div>
+        <div class="stat-card"><div class="stat-label">Services Requested</div><div class="stat-val">3</div><div class="stat-sub">This stay</div></div>
+        <div class="stat-card"><div class="stat-label">Total Spent</div><div class="stat-val">RM 2,800</div><div class="stat-sub">Lifetime</div></div>
+      </div>
+      <h3 style="margin-bottom:14px;color:var(--charcoal);font-size:15px;font-weight:bold;">Current Booking</h3>
+      <div class="form-box" style="padding:20px 24px;max-width:100%;">
+        <table style="width:100%;font-size:14px;border-collapse:collapse;">
+          <tr><td style="padding:8px 0;color:#888;width:160px;">Room</td><td style="color:var(--charcoal);font-weight:bold;">201 — Deluxe Suite</td></tr>
+          <tr><td style="padding:8px 0;color:#888;">Check-in</td><td>27 Nov 2025</td></tr>
+          <tr><td style="padding:8px 0;color:#888;">Check-out</td><td>30 Nov 2025</td></tr>
+          <tr><td style="padding:8px 0;color:#888;">Duration</td><td>Daily (3 nights)</td></tr>
+          <tr><td style="padding:8px 0;color:#888;">Amount</td><td style="color:var(--emerald);font-weight:bold;">RM 2,800</td></tr>
+          <tr><td style="padding:8px 0;color:#888;">Status</td><td><span class="status-pill s-confirmed">Confirmed</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section" id="sec-rooms">
+      <h2 class="section-title">Available Rooms</h2>
+      <p class="section-sub">Select a room to make a reservation.</p>
+      <div class="room-grid">
+        <div class="room-card">
+          <div class="room-img r1">🛏</div>
+          <div class="room-body">
+            <div class="room-type">Standard Room — 102</div>
+            <span class="room-badge badge-avail">Available</span>
+            <div class="room-price">Per Hour: RM 30 &nbsp;|&nbsp; Per Day: RM 280<br>Per Week: RM 1,800 &nbsp;|&nbsp; Per Month: RM 6,500</div>
+            <button class="btn-book" onclick="openBooking('Standard Room 102')">Book Now</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img r2">🛎</div>
+          <div class="room-body">
+            <div class="room-type">Deluxe Suite — 101</div>
+            <span class="room-badge badge-avail">Available</span>
+            <div class="room-price">Per Hour: RM 50 &nbsp;|&nbsp; Per Day: RM 450<br>Per Week: RM 2,800 &nbsp;|&nbsp; Per Month: RM 10,000</div>
+            <button class="btn-book" onclick="openBooking('Deluxe Suite 101')">Book Now</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img r3">👑</div>
+          <div class="room-body">
+            <div class="room-type">Presidential Suite — 201</div>
+            <span class="room-badge badge-occ">Occupied</span>
+            <div class="room-price">Per Hour: RM 100 &nbsp;|&nbsp; Per Day: RM 850<br>Per Week: RM 5,500 &nbsp;|&nbsp; Per Month: RM 20,000</div>
+            <button class="btn-book" disabled>Unavailable</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img r4">🌸</div>
+          <div class="room-body">
+            <div class="room-type">Double Room — 103</div>
+            <span class="room-badge badge-avail">Available</span>
+            <div class="room-price">Per Hour: RM 40 &nbsp;|&nbsp; Per Day: RM 360<br>Per Week: RM 2,200 &nbsp;|&nbsp; Per Month: RM 8,000</div>
+            <button class="btn-book" onclick="openBooking('Double Room 103')">Book Now</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img r5">🌿</div>
+          <div class="room-body">
+            <div class="room-type">Single Room — 104</div>
+            <span class="room-badge badge-avail">Available</span>
+            <div class="room-price">Per Hour: RM 20 &nbsp;|&nbsp; Per Day: RM 180<br>Per Week: RM 1,100 &nbsp;|&nbsp; Per Month: RM 4,000</div>
+            <button class="btn-book" onclick="openBooking('Single Room 104')">Book Now</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img r6">✨</div>
+          <div class="room-body">
+            <div class="room-type">Family Suite — 301</div>
+            <span class="room-badge badge-avail">Available</span>
+            <div class="room-price">Per Hour: RM 70 &nbsp;|&nbsp; Per Day: RM 600<br>Per Week: RM 3,800 &nbsp;|&nbsp; Per Month: RM 14,000</div>
+            <button class="btn-book" onclick="openBooking('Family Suite 301')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookingForm" style="display:none;margin-top:32px;">
+        <h3 style="margin-bottom:18px;color:var(--charcoal);">Reservation Form — <span id="selectedRoom"></span></h3>
+        <div class="form-box">
+          <div class="grid-2">
+            <div class="field"><label>Check-in Date</label><input type="date" id="checkin"></div>
+            <div class="field"><label>Check-out Date</label><input type="date" id="checkout"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Booking Duration</label>
+              <select id="duration"><option>Hourly</option><option>Daily</option><option>Weekly</option><option>Monthly</option></select>
+            </div>
+            <div class="field"><label>Number of Guests</label>
+              <select id="numGuests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </div>
+          </div>
+          <div class="field"><label>Meal Package</label>
+            <select id="meal">
+              <option>No Meal Package</option>
+              <option>Breakfast Only</option>
+              <option>Half Board (Breakfast + Dinner)</option>
+              <option>Full Board (All Meals)</option>
+            </select>
+          </div>
+          <div class="field"><label>Additional Services</label>
+            <select id="addServices" multiple style="height:90px;">
+              <option>Airport Pickup</option>
+              <option>Spa Access</option>
+              <option>Gym Access</option>
+              <option>Guided Tours</option>
+              <option>Laundry</option>
+            </select>
+          </div>
+          <div class="field"><label>Special Requests</label><textarea id="specReq" placeholder="Any special requirements..."></textarea></div>
+          <button class="btn-submit" onclick="submitBooking()">Submit Reservation →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="sec-reservations">
+      <h2 class="section-title">My Reservations</h2>
+      <p class="section-sub">View and manage your current and past bookings.</p>
+      <table class="res-table">
+        <thead><tr><th>Booking ID</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>#GS-2401</td><td>Deluxe Suite 201</td><td>27 Nov 2025</td><td>30 Nov 2025</td><td>RM 2,800</td><td><span class="status-pill s-confirmed">Confirmed</span></td><td><button class="action-btn" onclick="showToast('Booking details sent to your email.')">View</button></td></tr>
+          <tr><td>#GS-2289</td><td>Standard Room 102</td><td>10 Oct 2025</td><td>12 Oct 2025</td><td>RM 560</td><td><span class="status-pill s-completed">Completed</span></td><td><button class="action-btn" onclick="showSection('reviews',null)">Review</button></td></tr>
+          <tr><td>#GS-2105</td><td>Single Room 104</td><td>5 Aug 2025</td><td>6 Aug 2025</td><td>RM 180</td><td><span class="status-pill s-completed">Completed</span></td><td><button class="action-btn" onclick="showToast('Invoice downloaded.')">Invoice</button></td></tr>
+          <tr><td>#GS-1998</td><td>Family Suite 301</td><td>12 Jun 2025</td><td>14 Jun 2025</td><td>RM 1,200</td><td><span class="status-pill s-cancelled">Cancelled</span></td><td><button class="action-btn" onclick="showToast('Cancellation details on file.')">Details</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section" id="sec-services">
+      <h2 class="section-title">Request In-Stay Services</h2>
+      <p class="section-sub">Request additional services or schedule meetings during your stay.</p>
+      <div class="form-box">
+        <div class="field"><label>Service Type</label>
+          <select>
+            <option>Housekeeping</option>
+            <option>Room Service (Food)</option>
+            <option>Laundry Pickup</option>
+            <option>Spa Appointment</option>
+            <option>Gym Access</option>
+            <option>Meet Event Planner</option>
+            <option>Meet Concierge</option>
+            <option>Airport Transport</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Preferred Date</label><input type="date"></div>
+          <div class="field"><label>Preferred Time</label><input type="time"></div>
+        </div>
+        <div class="field"><label>Notes</label><textarea placeholder="Any specific instructions..."></textarea></div>
+        <button class="btn-submit" onclick="showToast('Service request submitted! Staff will be notified.')">Submit Request →</button>
+      </div>
+    </div>
+
+    <div class="section" id="sec-invoice">
+      <h2 class="section-title">Provisional Invoice</h2>
+      <p class="section-sub">Review your charges before payment.</p>
+      <div class="invoice-box">
+        <div class="inv-header">
+          <h3>Invoice #GS-2401</h3>
+          <p>Booking: Deluxe Suite 201 &nbsp;|&nbsp; 27–30 Nov 2025</p>
+        </div>
+        <div class="inv-row"><span>Room Charge (3 nights × RM 850)</span><span>RM 2,550</span></div>
+        <div class="inv-row"><span>Meal Package — Half Board</span><span>RM 180</span></div>
+        <div class="inv-row"><span>Spa Access</span><span>RM 60</span></div>
+        <div class="inv-row"><span>Airport Pickup</span><span>RM 80</span></div>
+        <div class="inv-row"><span>Service Tax (6%)</span><span>RM 175.80</span></div>
+        <div class="inv-row total"><span>Total Amount Due</span><span style="color:var(--emerald);">RM 3,045.80</span></div>
+        <button class="btn-pay" onclick="showToast('Redirecting to payment gateway…')">Pay Now →</button>
+      </div>
+    </div>
+
+    <div class="section" id="sec-reviews">
+      <h2 class="section-title">Leave a Review</h2>
+      <p class="section-sub">Share your experience with us after your stay.</p>
+      <div class="form-box">
+        <div class="field"><label>Select Stay</label>
+          <select><option>Deluxe Suite 201 — Oct 2025</option><option>Standard Room 102 — Aug 2025</option></select>
+        </div>
+        <div class="field">
+          <label>Overall Rating</label>
+          <div class="stars" id="stars">
+            <span class="star" onclick="rateStar(1)">★</span>
+            <span class="star" onclick="rateStar(2)">★</span>
+            <span class="star" onclick="rateStar(3)">★</span>
+            <span class="star" onclick="rateStar(4)">★</span>
+            <span class="star" onclick="rateStar(5)">★</span>
+          </div>
+        </div>
+        <div class="field"><label>Review Title</label><input type="text" placeholder="Summarise your experience"></div>
+        <div class="field"><label>Detailed Review</label><textarea placeholder="Tell us what you liked or how we can improve..."></textarea></div>
+        <button class="btn-submit" onclick="showToast('Thank you! Your review has been submitted.')">Submit Review →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — TechBridge Solutions</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  (function(){
+    const role = sessionStorage.getItem('gs_role');
+    if(!role) { window.location.href = 'login.html'; return; }
+    if(role !== 'guest') { window.location.href = role+'-portal.html'; return; }
+    const email = sessionStorage.getItem('gs_email') || 'guest@grandstay.com';
+    const name = email.split('@')[0];
+    document.getElementById('userName').textContent = name;
+    document.getElementById('bannerName').textContent = name;
+  })();
+
+  function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-'+id).classList.add('active');
+    document.querySelectorAll('.nav-links a, .sidebar-item').forEach(a => a.classList.remove('active'));
+    if(el) el.classList.add('active');
+  }
+
+  function openBooking(room) {
+    document.getElementById('selectedRoom').textContent = room;
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('bookingForm').scrollIntoView({behavior:'smooth'});
+  }
+
+  function submitBooking() {
+    showToast('Reservation submitted! Provisional invoice generated. Please complete payment within 24 hours.');
+    document.getElementById('bookingForm').style.display = 'none';
+  }
+
+  function rateStar(n) {
+    document.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('lit', i < n));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✅ ' + msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3500);
+  }
+</script>
+</body>
+</html>

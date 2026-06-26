@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay HMS — Staff Portal</title>
+<style>
+  :root{--emerald:#234F3D;--emerald-light:#2e6b52;--gold:#C9A84C;--gold-light:#e0bc6a;--ivory:#FFF8E7;--charcoal:#1A1A1A;--beige:#DCCFB8;--beige-dark:#c9b99e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:#f4f4f1;min-height:100vh;display:flex;flex-direction:column;}
+  nav{background:var(--charcoal);display:flex;align-items:center;padding:0 32px;height:58px;}
+  .nav-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .nav-brand span{color:var(--ivory);}
+  .nav-links{display:flex;}
+  .nav-links a{color:var(--beige);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:0 16px;height:58px;display:flex;align-items:center;border-bottom:3px solid transparent;transition:.2s;cursor:pointer;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
+  .nav-user{color:var(--beige);font-size:12px;margin-left:24px;display:flex;align-items:center;gap:10px;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:#3d7a5f;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:bold;}
+  .logout-btn{color:var(--beige-dark);font-size:11px;text-decoration:none;letter-spacing:1px;border:1px solid #444;padding:5px 12px;border-radius:4px;margin-left:8px;}
+  .logout-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+  .portal-banner{background:var(--emerald);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .portal-banner h1{color:var(--ivory);font-size:22px;font-weight:400;}
+  .portal-banner h1 span{color:var(--gold);}
+  .portal-banner p{color:var(--beige);font-size:13px;margin-top:4px;}
+  .banner-badge{background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:20px;font-size:12px;letter-spacing:1px;}
+
+  .dept-select-bar{background:#fff;padding:14px 40px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:14px;}
+  .dept-select-bar label{font-size:12px;color:#666;letter-spacing:1px;text-transform:uppercase;}
+  .dept-select-bar select{padding:8px 16px;border:1.5px solid var(--beige-dark);border-radius:8px;font-family:inherit;font-size:13px;color:var(--charcoal);}
+
+  .content{padding:32px 40px;flex:1;}
+
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+  .stat-card{background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .stat-card .num{font-size:30px;font-weight:bold;color:var(--emerald);}
+  .stat-card.pending .num{color:#b07d10;}
+  .stat-card.progress .num{color:#2d5fb8;}
+  .stat-card.done .num{color:#2d7a4f;}
+  .stat-card .lbl{font-size:12px;color:#999;margin-top:6px;letter-spacing:.5px;}
+
+  .tabs-row{display:flex;gap:8px;margin-bottom:20px;}
+  .tab-btn{padding:9px 20px;border-radius:8px;border:1.5px solid var(--beige-dark);background:#fff;font-size:13px;color:#666;cursor:pointer;font-family:inherit;transition:.2s;}
+  .tab-btn:hover{border-color:var(--gold);}
+  .tab-btn.active{background:var(--emerald);color:#fff;border-color:var(--emerald);}
+
+  .task-list{display:flex;flex-direction:column;gap:12px;}
+  .task-card{background:#fff;border-radius:10px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.05);border-left:4px solid var(--gold);}
+  .task-card.priority-high{border-left-color:#c0392b;}
+  .task-card.priority-medium{border-left-color:var(--gold);}
+  .task-card.priority-low{border-left-color:#999;}
+  .task-info .t-id{font-size:11px;color:#aaa;letter-spacing:1px;}
+  .task-info .t-title{font-size:15px;color:var(--charcoal);margin:4px 0;}
+  .task-info .t-meta{font-size:12px;color:#888;}
+  .task-actions{display:flex;gap:8px;align-items:center;}
+  .pill{display:inline-block;padding:4px 13px;border-radius:12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+  .p-pending{background:#fff8e0;color:#b07d10;}
+  .p-progress{background:#e8f0fe;color:#2d5fb8;}
+  .p-done{background:#eaf4ee;color:#2d7a4f;}
+  .priority-tag{font-size:10px;padding:3px 10px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;}
+  .pt-high{background:#fdecea;color:#c0392b;}
+  .pt-medium{background:#fff8e0;color:#b07d10;}
+  .pt-low{background:#f0f0f0;color:#777;}
+  .btn-sm{padding:7px 16px;background:var(--emerald);color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .btn-sm:hover{background:var(--emerald-light);}
+  .btn-sm.outline{background:none;border:1px solid var(--beige-dark);color:var(--emerald);}
+  .btn-sm.outline:hover{background:var(--emerald);color:#fff;}
+
+  .notif-box{background:#fff;border-radius:12px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-top:28px;overflow:hidden;}
+  .notif-head{padding:16px 20px;border-bottom:1px solid #eee;font-size:14px;color:var(--charcoal);font-weight:bold;}
+  .notif-item{padding:14px 20px;border-bottom:1px solid #f5f5f0;font-size:13px;color:#555;display:flex;gap:10px;}
+  .notif-item:last-child{border-bottom:none;}
+  .notif-item .ni{font-size:16px;}
+  .notif-time{font-size:11px;color:#aaa;margin-top:2px;}
+
+  /* schedule */
+  .schedule-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px;}
+  .sched-day{background:#fff;border-radius:8px;padding:12px 10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+  .sched-day .d-name{font-size:11px;color:#999;letter-spacing:1px;}
+  .sched-day .d-date{font-size:18px;color:var(--charcoal);margin:6px 0;}
+  .sched-day .d-shift{font-size:11px;padding:3px 8px;border-radius:8px;display:inline-block;}
+  .shift-morning{background:#fff8e0;color:#b07d10;}
+  .shift-afternoon{background:#e8f0fe;color:#2d5fb8;}
+  .shift-off{background:#f0f0f0;color:#aaa;}
+  .sched-day.today{border:2px solid var(--gold);}
+
+  .footer{background:var(--charcoal);color:var(--beige);text-align:center;padding:14px;font-size:12px;}
+  .footer span{color:var(--gold);}
+  .toast{position:fixed;bottom:28px;right:28px;background:var(--emerald);color:#fff;padding:14px 22px;border-radius:10px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.2);display:none;z-index:999;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Grand <span>Stay</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="showSection('tasks',this)">My Tasks</a>
+    <a onclick="showSection('schedule',this)">Schedule</a>
+    <a onclick="showSection('notifications',this)">Notifications</a>
+    <a onclick="showSection('meetings',this)">Meetings</a>
+  </div>
+  <div class="nav-user">
+    <div class="avatar">S</div>
+    <span id="userName">Staff</span>
+    <a href="login.html" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="portal-banner">
+  <div>
+    <h1>Staff <span>Dashboard</span></h1>
+    <p>Manage your assigned tasks and daily operations.</p>
+  </div>
+  <div class="banner-badge">👷 Staff Portal</div>
+</div>
+
+<div class="dept-select-bar">
+  <label>Department:</label>
+  <select id="deptSelect" onchange="changeDept()">
+    <option>Housekeeping</option>
+    <option>Front Desk</option>
+    <option>Maintenance</option>
+    <option>Catering</option>
+    <option>Events</option>
+    <option>Marketing</option>
+    <option>Sales</option>
+    <option>Billing</option>
+  </select>
+</div>
+
+<div class="content">
+
+  <!-- TASKS -->
+  <div class="section" id="sec-tasks">
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">5</div><div class="lbl">TOTAL TASKS</div></div>
+      <div class="stat-card pending"><div class="num">2</div><div class="lbl">PENDING</div></div>
+      <div class="stat-card progress"><div class="num">2</div><div class="lbl">IN PROGRESS</div></div>
+      <div class="stat-card done"><div class="num">1</div><div class="lbl">COMPLETED</div></div>
+    </div>
+
+    <div class="tabs-row">
+      <button class="tab-btn active" onclick="filterTasks('all',this)">All (5)</button>
+      <button class="tab-btn" onclick="filterTasks('pending',this)">Pending (2)</button>
+      <button class="tab-btn" onclick="filterTasks('progress',this)">In Progress (2)</button>
+      <button class="tab-btn" onclick="filterTasks('done',this)">Completed (1)</button>
+    </div>
+
+    <div class="task-list" id="taskList">
+      <div class="task-card priority-high" data-status="pending">
+        <div class="task-info">
+          <div class="t-id">TASK #T001</div>
+          <div class="t-title">Prepare Room 301 — Check-in at 2:00 PM</div>
+          <div class="t-meta">Family Suite · Guest: Sandesh N. · <span class="priority-tag pt-high">High Priority</span></div>
+        </div>
+        <div class="task-actions">
+          <span class="pill p-pending">Pending</span>
+          <button class="btn-sm" onclick="startTask(this)">Start Task</button>
+        </div>
+      </div>
+
+      <div class="task-card priority-medium" data-status="progress">
+        <div class="task-info">
+          <div class="t-id">TASK #T002</div>
+          <div class="t-title">Clean &amp; restock Room 102</div>
+          <div class="t-meta">Standard Room · Checkout cleaning · <span class="priority-tag pt-medium">Medium Priority</span></div>
+        </div>
+        <div class="task-actions">
+          <span class="pill p-progress">In Progress</span>
+          <button class="btn-sm outline" onclick="completeTask(this)">Mark Complete</button>
+        </div>
+      </div>
+
+      <div class="task-card priority-medium" data-status="progress">
+        <div class="task-info">
+          <div class="t-id">TASK #T003</div>
+          <div class="t-title">Deliver extra towels — Room 201</div>
+          <div class="t-meta">Service Request · Requested by guest · <span class="priority-tag pt-medium">Medium Priority</span></div>
+        </div>
+        <div class="task-actions">
+          <span class="pill p-progress">In Progress</span>
+          <button class="btn-sm outline" onclick="completeTask(this)">Mark Complete</button>
+        </div>
+      </div>
+
+      <div class="task-card priority-low" data-status="pending">
+        <div class="task-info">
+          <div class="t-id">TASK #T004</div>
+          <div class="t-title">Restock minibar — Room 101</div>
+          <div class="t-meta">Deluxe Suite · Routine check · <span class="priority-tag pt-low">Low Priority</span></div>
+        </div>
+        <div class="task-actions">
+          <span class="pill p-pending">Pending</span>
+          <button class="btn-sm" onclick="startTask(this)">Start Task</button>
+        </div>
+      </div>
+
+      <div class="task-card priority-low" data-status="done">
+        <div class="task-info">
+          <div class="t-id">TASK #T000</div>
+          <div class="t-title">Prepare Room 201 — Completed</div>
+          <div class="t-meta">Deluxe Suite · Checked at 07:50 AM · <span class="priority-tag pt-low">Low Priority</span></div>
+        </div>
+        <div class="task-actions">
+          <span class="pill p-done">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="section" id="sec-schedule" style="display:none;">
+    <h2 style="margin-bottom:6px;color:var(--charcoal);">Weekly Schedule</h2>
+    <p style="color:#888;font-size:13px;margin-bottom:20px;">Your shift schedule for this week.</p>
+    <div class="schedule-grid">
+      <div class="sched-day"><div class="d-name">MON</div><div class="d-date">17</div><div class="d-shift shift-morning">Morning</div></div>
+      <div class="sched-day"><div class="d-name">TUE</div><div class="d-date">18</div><div class="d-shift shift-morning">Morning</div></div>
+      <div class="sched-day today"><div class="d-name">WED</div><div class="d-date">19</div><div class="d-shift shift-morning">Morning</div></div>
+      <div class="sched-day"><div class="d-name">THU</div><div class="d-date">20</div><div class="d-shift shift-afternoon">Afternoon</div></div>
+      <div class="sched-day"><div class="d-name">FRI</div><div class="d-date">21</div><div class="d-shift shift-afternoon">Afternoon</div></div>
+      <div class="sched-day"><div class="d-name">SAT</div><div class="d-date">22</div><div class="d-shift shift-off">Off</div></div>
+      <div class="sched-day"><div class="d-name">SUN</div><div class="d-date">23</div><div class="d-shift shift-off">Off</div></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="section" id="sec-notifications" style="display:none;">
+    <h2 style="margin-bottom:6px;color:var(--charcoal);">Notifications</h2>
+    <p style="color:#888;font-size:13px;margin-bottom:20px;">Recent updates and alerts relevant to your department.</p>
+    <div class="notif-box">
+      <div class="notif-head">Recent Updates</div>
+      <div class="notif-item"><span class="ni">🛏</span><div><div>New booking confirmed — Room 301 needs preparation before 2:00 PM.</div><div class="notif-time">10 minutes ago</div></div></div>
+      <div class="notif-item"><span class="ni">✅</span><div><div>Guest checked out — Room 205 ready for cleaning.</div><div class="notif-time">1 hour ago</div></div></div>
+      <div class="notif-item"><span class="ni">🔔</span><div><div>Admin assigned a new task: Restock minibar, Room 101.</div><div class="notif-time">2 hours ago</div></div></div>
+      <div class="notif-item"><span class="ni">📅</span><div><div>Your shift for Thursday has changed to Afternoon (2pm – 10pm).</div><div class="notif-time">Yesterday</div></div></div>
+    </div>
+  </div>
+
+  <!-- MEETINGS -->
+  <div class="section" id="sec-meetings" style="display:none;">
+    <h2 style="margin-bottom:6px;color:var(--charcoal);">Schedule a Meeting</h2>
+    <p style="color:#888;font-size:13px;margin-bottom:20px;">Request a meeting with a guest, vendor, or department head.</p>
+    <div style="background:#fff;border-radius:12px;padding:28px;max-width:560px;box-shadow:0 2px 8px rgba(0,0,0,.05);">
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;">Meeting With</label>
+        <select style="width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-family:inherit;">
+          <option>Guest — Room 301</option>
+          <option>Vendor — CleanPro Services</option>
+          <option>Department Head — Maintenance</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+        <div><label style="display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;">Date</label><input type="date" style="width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-family:inherit;"></div>
+        <div><label style="display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;">Time</label><input type="time" style="width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-family:inherit;"></div>
+      </div>
+      <button class="btn-sm" style="padding:12px 28px;font-size:13px;" onclick="showToast('Meeting request sent.')">Schedule Meeting →</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — TechBridge Solutions</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  (function(){
+    const role = sessionStorage.getItem('gs_role');
+    if(!role) { window.location.href = 'login.html'; return; }
+    if(role !== 'staff') { window.location.href = role+'-portal.html'; return; }
+  })();
+
+  function showSection(id, el) {
+    document.querySelectorAll('[id^="sec-"]').forEach(s => s.style.display = 'none');
+    document.getElementById('sec-'+id).style.display = 'block';
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if(el) el.classList.add('active');
+  }
+
+  function filterTasks(status, el) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.task-card').forEach(c => {
+      c.style.display = (status === 'all' || c.dataset.status === status) ? 'flex' : 'none';
+    });
+  }
+
+  function startTask(btn) {
+    const card = btn.closest('.task-card');
+    card.dataset.status = 'progress';
+    card.querySelector('.pill').className = 'pill p-progress';
+    card.querySelector('.pill').textContent = 'In Progress';
+    btn.outerHTML = '<button class="btn-sm outline" onclick="completeTask(this)">Mark Complete</button>';
+    showToast('Task started.');
+  }
+
+  function completeTask(btn) {
+    const card = btn.closest('.task-card');
+    card.dataset.status = 'done';
+    card.querySelector('.pill').className = 'pill p-done';
+    card.querySelector('.pill').textContent = 'Completed';
+    btn.remove();
+    showToast('Task marked complete. Admin notified.');
+  }
+
+  function changeDept() {
+    showToast('Showing tasks for ' + document.getElementById('deptSelect').value + '.');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✅ ' + msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3000);
+  }
+</script>
+</body>
+</html>

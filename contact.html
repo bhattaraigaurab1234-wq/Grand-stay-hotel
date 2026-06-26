@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Grand Stay Hotel &amp; Residences</title>
+<style>
+  :root{
+    --emerald:#234F3D; --emerald-light:#2e6b52;
+    --gold:#C9A84C; --gold-light:#e0bc6a;
+    --ivory:#FFF8E7; --charcoal:#1A1A1A;
+    --beige:#DCCFB8; --beige-dark:#c9b99e;
+    --error:#b94040;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;background:var(--ivory);color:var(--charcoal);}
+  a{text-decoration:none;}
+
+  header{background:var(--charcoal);position:sticky;top:0;z-index:100;}
+  .nav-wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;padding:0 32px;height:64px;}
+  .brand{color:var(--gold);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin-right:auto;}
+  .brand span{color:var(--ivory);}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links a{color:var(--beige);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;border-radius:6px;transition:.2s;}
+  .nav-links a:hover{color:var(--gold);background:rgba(255,255,255,.04);}
+  .nav-links a.active{color:var(--gold);}
+  .btn-portal{background:var(--gold);color:var(--charcoal);padding:10px 22px;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;margin-left:14px;transition:.2s;}
+  .btn-portal:hover{background:var(--gold-light);}
+
+  .page-hero{background:var(--emerald);padding:64px 32px;text-align:center;}
+  .page-hero p.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+  .page-hero h1{color:var(--ivory);font-size:36px;font-weight:400;}
+
+  section{padding:70px 32px;max-width:1100px;margin:0 auto;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;}
+
+  .info-card{background:var(--charcoal);border-radius:16px;padding:38px 34px;color:var(--ivory);}
+  .info-card h3{color:var(--gold);font-size:18px;margin-bottom:22px;}
+  .info-item{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start;}
+  .info-item .ic{font-size:20px;}
+  .info-item .it h5{font-size:13px;color:var(--beige);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .info-item .it p{font-size:13px;color:#bbb;line-height:1.6;}
+  .hours-table{width:100%;margin-top:8px;font-size:13px;}
+  .hours-table tr td{padding:5px 0;color:#bbb;}
+  .hours-table tr td:last-child{text-align:right;color:var(--beige);}
+
+  .form-card{background:#fff;border-radius:16px;padding:38px 34px;box-shadow:0 4px 24px rgba(0,0,0,.05);}
+  .form-card h3{font-size:18px;margin-bottom:6px;}
+  .form-card .sub{font-size:13px;color:#888;margin-bottom:26px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px;}
+  .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--beige-dark);border-radius:8px;font-size:13px;font-family:inherit;outline:none;transition:.2s;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--emerald);}
+  .field textarea{resize:vertical;min-height:100px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .btn-submit{padding:13px 30px;background:var(--emerald);color:#fff;border:none;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;font-weight:bold;}
+  .btn-submit:hover{background:var(--emerald-light);}
+  .success-msg{display:none;background:#edf7f2;border:1px solid #a8d5be;border-radius:10px;padding:16px 18px;font-size:13px;color:#2d7a4f;margin-bottom:20px;}
+
+  .map-strip{margin-top:50px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2a5c46,#1a3d2e);height:220px;display:flex;align-items:center;justify-content:center;color:var(--beige);font-size:14px;}
+
+  footer{background:var(--charcoal);padding:48px 32px 24px;}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;}
+  .footer-brand{color:var(--gold);font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .footer-brand span{color:var(--ivory);}
+  .footer-col p{color:#888;font-size:13px;line-height:1.8;}
+  .footer-col h5{color:var(--beige);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+  .footer-col a{display:block;color:#999;font-size:13px;margin-bottom:9px;transition:.2s;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid #333;padding-top:20px;text-align:center;color:#666;font-size:12px;letter-spacing:1px;}
+  .footer-bottom span{color:var(--gold);}
+
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Grand <span>Stay</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <a href="portal-select.html" class="btn-portal">Portal Login →</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <p class="eyebrow">Get In Touch</p>
+  <h1>Contact Grand Stay</h1>
+</div>
+
+<section>
+  <div class="contact-grid">
+
+    <div class="info-card">
+      <h3>Visit or Reach Us</h3>
+      <div class="info-item">
+        <span class="ic">📍</span>
+        <div class="it"><h5>Address</h5><p>123 Grand Stay Avenue,<br>Kuala Lumpur, Malaysia 50450</p></div>
+      </div>
+      <div class="info-item">
+        <span class="ic">📞</span>
+        <div class="it"><h5>Phone</h5><p>+60 3-1234 5678</p></div>
+      </div>
+      <div class="info-item">
+        <span class="ic">✉️</span>
+        <div class="it"><h5>Email</h5><p>hello@grandstay.com</p></div>
+      </div>
+      <div class="info-item">
+        <span class="ic">🕐</span>
+        <div class="it">
+          <h5>Front Desk Hours</h5>
+          <table class="hours-table">
+            <tr><td>Mon – Fri</td><td>24 Hours</td></tr>
+            <tr><td>Sat – Sun</td><td>24 Hours</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Send Us a Message</h3>
+      <p class="sub">Have a question about your stay, a service, or a vendor partnership? Fill in the form below.</p>
+
+      <div class="success-msg" id="successMsg">✅ Thank you! Your message has been sent — we'll respond within 24 hours.</div>
+
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="grid-2">
+          <div class="field"><label>Full Name</label><input type="text" required></div>
+          <div class="field"><label>Email Address</label><input type="email" required></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Phone (Optional)</label><input type="tel"></div>
+          <div class="field"><label>I am a...</label>
+            <select>
+              <option>Guest</option>
+              <option>Prospective Vendor</option>
+              <option>Staff Member</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Subject</label><input type="text" placeholder="What's this about?" required></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us more..." required></textarea></div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="map-strip">🗺️ Map preview — Grand Stay Hotel &amp; Residences, Kuala Lumpur</div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">Grand <span>Stay</span></div>
+      <p>A centralised hotel management platform connecting guests, staff, vendors, and administrators at Grand Stay Hotel &amp; Residences.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Portals</h5>
+      <a href="portal-select.html?role=guest">Guest Login</a>
+      <a href="portal-select.html?role=staff">Staff Login</a>
+      <a href="portal-select.html?role=vendor">Vendor Login</a>
+      <a href="portal-select.html?role=admin">Admin Login</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="contact.html">123 Grand Stay Avenue</a>
+      <a href="contact.html">+60 3-1234 5678</a>
+      <a href="contact.html">hello@grandstay.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 <span>Grand Stay Hotel &amp; Residences</span> — Developed by TechBridge Solutions</div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
